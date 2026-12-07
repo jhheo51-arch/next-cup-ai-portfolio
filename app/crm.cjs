@@ -10,9 +10,10 @@ function aggregate(rows=scenarios.rows){
   {id:"follow_up",label:"후속 검토",count:count("followUp")},{id:"eligible",label:"알림 후보",count:count("alertEligible")},{id:"consented",label:"알림 동의",count:count("consented")},{id:"matched",label:"조건 일치",count:count("matched")},{id:"delivered",label:"시험 발송",count:count("delivered")}
  ]};
 }
+const {notificationComparison}=require("./notification-comparison.cjs");
 const validClient=id=>typeof id==="string"&&/^[a-f0-9-]{36}$/.test(id);
 function createCRM(store){return{
- dashboard(){return{dataKind:"synthetic-scenario",notice:"가상 시나리오 9건입니다. 실제 고객 수요, 구매 의사, 발송 실적이 아닙니다.",...aggregate(),localPrototype:store.crmMetrics(),rows:scenarios.rows.map(({id,need,decision,followUp,alertEligible,consented,matched,delivered,topic})=>({id,need,decision,followUp,alertEligible,consented,matched,delivered,topic}))};},
+ dashboard(){return{dataKind:"synthetic-scenario",notice:"가상 시나리오 9건입니다. 실제 고객 수요, 구매 의사, 발송 실적이 아닙니다.",...aggregate(),notificationComparison:notificationComparison(),localPrototype:store.crmMetrics(),rows:scenarios.rows.map(({id,need,decision,followUp,alertEligible,consented,matched,delivered,topic})=>({id,need,decision,followUp,alertEligible,consented,matched,delivered,topic}))};},
  status(clientId){if(!validClient(clientId))throw Object.assign(new Error("알림 식별값을 확인해 주세요."),{status:400});return{topics:store.crmStatus(clientId),event};},
  subscribe({clientId,topics:selected,consent}){if(!validClient(clientId))throw Object.assign(new Error("알림 식별값을 확인해 주세요."),{status:400});if(consent!==true)throw Object.assign(new Error("관심 메뉴 알림에 동의해 주세요."),{status:400});if(!Array.isArray(selected)||selected.length<1||selected.length>4||new Set(selected).size!==selected.length||selected.some(x=>!topics[x]))throw Object.assign(new Error("관심 조건을 하나 이상 선택해 주세요."),{status:400});store.crmSubscribe(clientId,selected);return{topics:store.crmStatus(clientId)};},
  unsubscribe({clientId}){if(!validClient(clientId))throw Object.assign(new Error("알림 식별값을 확인해 주세요."),{status:400});store.crmUnsubscribe(clientId);return{topics:[]};},
