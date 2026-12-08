@@ -14,6 +14,10 @@ const reasons = {
   newIdea: "새로운 메뉴로",
 };
 const files = {
+  "/visit.html": "public/visit.html",
+  "/visit.css": "public/visit.css",
+  "/visit-core.js": "public/visit-core.js",
+  "/visit-ui.js": "public/visit-ui.js",
   "/release-demo.js": "public/release-demo.js",
   "/portfolio.css": "public/portfolio.css",
   "/portfolio.js": "public/portfolio.js",
