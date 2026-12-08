@@ -14,6 +14,7 @@ const reasons = {
   newIdea: "새로운 메뉴로",
 };
 const files = {
+  "/release-demo.js": "public/release-demo.js",
   "/portfolio.css": "public/portfolio.css",
   "/portfolio.js": "public/portfolio.js",
   "/simple.js": "public/simple.js",
